@@ -34,7 +34,9 @@ const app = origin && new URL('/apps/glimmer', origin).href;
           assert.ok(csp.includes("script-src 'sha256-") && csp.includes("connect-src 'none'"), location);
           assert.equal(csp.includes('sandbox allow-scripts'), suffix === '/island');
           assert.equal(result.headers()['set-cookie'], undefined);
-          const head = await page.request.head(location);
+          // A streaming gzip response has no uncompressed Content-Length.
+          // Compare the normal decoded GET above, then measure the identity response.
+          const head = await page.request.head(location, {headers: {'Accept-Encoding': 'identity'}});
           assert.equal(head.status(), 200);
           assert.equal(Number(head.headers()['content-length']), bytes.length);
         }
