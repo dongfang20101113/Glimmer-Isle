@@ -25,6 +25,19 @@ const app = origin && new URL('/apps/glimmer', origin).href;
     page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text().slice(0, 180)); });
     for (const [suffix, name, selector, title] of files) {
       if (origin) {
+        const bytes = fs.readFileSync(path.join(root, name));
+        for (const location of [app + suffix, app + suffix + '/']) {
+          const result = await page.request.get(location, {maxRedirects: 0});
+          assert.equal(result.status(), 200, location);
+          assert.ok((await result.body()).equals(bytes), location);
+          const csp = result.headers()['content-security-policy'];
+          assert.ok(csp.includes("script-src 'sha256-") && csp.includes("connect-src 'none'"), location);
+          assert.equal(csp.includes('sandbox allow-scripts'), suffix === '/island');
+          assert.equal(result.headers()['set-cookie'], undefined);
+          const head = await page.request.head(location);
+          assert.equal(head.status(), 200);
+          assert.equal(Number(head.headers()['content-length']), bytes.length);
+        }
         const download = await page.request.get(app + (suffix || '/horizon') + '.html');
         assert.equal(download.status(), 200);
         assert.ok(download.headers()['content-disposition']?.includes('filename="' + name + '"'));

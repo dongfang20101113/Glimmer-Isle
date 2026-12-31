@@ -2,6 +2,8 @@
 
 独立的单文件 3D 小队探索游戏。浏览器直接运行，不依赖聊天服务。三个入口均支持离线游玩。
 
+[进入世界的回响](https://120.26.223.225/apps/glimmer) · [潮汐纪事](https://120.26.223.225/apps/glimmer/tides) · [星屿小队](https://120.26.223.225/apps/glimmer/island)
+
 | 篇章 | 小程序广场路径 | 本地文件 |
 | --- | --- | --- |
 | 世界的回响 | `/apps/glimmer` | `dist/Glimmer-Horizon.html` |
@@ -21,6 +23,14 @@
 ## 托管与存档
 
 主机对外提供 `/apps/glimmer/horizon.html`、`/apps/glimmer/tides.html`、`/apps/glimmer/island.html` 三个下载地址，下载文件名应与上表一致。设置 `GLIMMER_ORIGIN` 为部署站点的 HTTPS 来源后运行 `npm run test:entry`，可以比对线上文件与本地构建并验证篇章切换。浏览器的同源存档键沿用旧版。域名、IP 和本地文件之间不会自动迁移存档。
+
+### 静态发布
+
+1. 用 `npm ci`、`npm test` 构建并测试。发布版本在 `package.json` 中按日期和当日序号递增。保留旧发布目录、已启用的配置和版本对应的提交。
+2. 在打包机上执行 `node tools/build.cjs`。传输 `dist/SHA256SUMS` 中列出的文件和校验清单，在空目录中执行 `sha256sum -c SHA256SUMS`。应用无需常驻 Node 进程。
+3. 将校验后的文件安装到 `/opt/glimmer-isle/releases/<VERSION>/`，由管理员持有，Nginx 只读。构建生成的 `glimmer.conf` 使用这个目录的绝对路径。仅这些固定的 URL 可访问游戏 HTML，其他目录不对外提供。
+4. HTTPS 站点的 `server` 块加载 `include /etc/nginx/dchat-apps-enabled/*.conf;`。将审核过的 `glimmer.conf` 安装到该目录，执行 `nginx -t` 通过后重载 Nginx。配置内的脚本哈希与发布文件成对生成，请勿单独替换 HTML。此步骤无需重启聊天服务。
+5. 设置 `GLIMMER_ORIGIN` 后执行 `npm run test:entry`。核对页面、脚本策略、下载内容和读取存档。旧书签由宿主提供兼容跳转。
 
 ## 游戏说明
 
