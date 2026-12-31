@@ -1,0 +1,5 @@
+# Local releases, screenshots, test recordings and packaging output.
+/artifacts/
+/dist/
+/node_modules/
+*.log

@@ -253,7 +253,11 @@ THE SOFTWARE.
 <script>
 'use strict';
 (()=>{
-const horizon=location.hash==='#horizon'||(location.hash!=='#chronicles'&&/\/horizon(?:\.html)?$|Glimmer-Horizon/i.test(location.pathname));
+// An explicit book selection wins over the web entry and offline filename.
+const storyPath=location.pathname.replace(/\/$/,'');
+const defaultHorizon=storyPath==='/apps/glimmer'||storyPath==='/apps/glimmer/index.html'||
+ /\/horizon(?:\.html)?$|Glimmer-Horizon/i.test(storyPath);
+const horizon=location.hash==='#horizon'||(location.hash!=='#chronicles'&&defaultHorizon);
 if(horizon){document.title='微光岛：世界的回响 · Glimmer Isle: Echoes of the World';document.body.classList.add('horizon')}
 const T=THREE,$=id=>document.getElementById(id),canvas=$('sea');
 const pi=Math.PI,turn=2*pi,sin=Math.sin,cos=Math.cos,clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
