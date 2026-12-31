@@ -1,10 +1,10 @@
 # 微光岛：世界的回响
 
-Glimmer Isle: Echoes of the World · DChat v1.1.51
+Glimmer Isle: Echoes of the World · 雾杉北境
 
 ## 进入游戏
 
-[在线入口](https://120.26.223.225/horizon) 和 [离线文件](https://120.26.223.225/horizon.html) 沿用原有路径。原文件名 Glimmer-Horizon.html 仍然有效。若修改文件名后进入了《潮汐纪事》，可在设置中切换到新篇，或在地址后加 `#horizon`。
+在小程序广场打开 `/apps/glimmer`，或通过 `/apps/glimmer/horizon.html` 下载 `Glimmer-Horizon.html`。原有 `/horizon` 书签仍可使用。同一来源下沿用旧存档。离线构建和测试方式见[项目说明](../README.md)。
 
 ### 默认控制
 

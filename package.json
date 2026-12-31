@@ -1,0 +1,17 @@
+{
+  "name": "glimmer-isle",
+  "version": "2026.12.31-1",
+  "private": true,
+  "description": "微光岛 · Glimmer Isle",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node tools/test.cjs",
+    "test:entry": "node tests/web/entry.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}
